@@ -39,4 +39,4 @@ can also be enabled to send the program to the tray
 `lmc_get_window_title()`
 
 ## Text-To-Speech
-`lmc_say('Hello, World!)`
+`lmc_say('Hello, World!')`
