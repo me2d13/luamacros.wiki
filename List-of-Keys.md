@@ -1,5 +1,5 @@
 `lmc_send_keys()` sends a string of keys to the operating system. Here is how to write the string.
-##Normal keys
+## Normal keys
 In general, a character will send itself. For example, `abc` sends the keys `a`, then `b`, then `c`. To send modified keystrokes (such as holding shift, or ctrl), send special keys (such as F3), and more, see the rules below.
 
 ## Modifiers (shifts) for keystroke sequence
@@ -23,7 +23,7 @@ Keyboards usually have two copies of modifier keys, one on the left and one on t
   * `+>` = Right Shift  
   * `#>` = Right Win
 
-##Special characters
+## Special characters
 * `~` = Enter Key
 * `(` = Begin modifier group (see below)  
 * `)` = End modifier group (see below)  
