@@ -25,4 +25,5 @@ So what happens if some handler should be started but another one is still runni
 So if your triggers come too often and callbacks run too long the action handlers to be executed get queued and if the queue size limit
 is reached (currently set to 50 items) the callbacks start to be ignored. Current queue size (=how many callbacks are waiting to be executed)
 is displayed in status bar
+
 [[/images/lua_queue.png|Queue size]]
