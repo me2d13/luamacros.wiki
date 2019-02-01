@@ -27,11 +27,12 @@ Or, to attach a handler to a specific key on a keyboard, and let everything else
 lmc_set_handler('MACROS', 109, 1, '%+h') -- rebinds NUMPAD_MINUS to Alt+Shift+h
 ```
 
-## Minimise application
-`lmc_minimize()`  
+## Minimize application
+To minimize luamacros application execute command
+`lmc_minimize()`
 
-`lmc.minimizeToTray = true`  
-can also be enabled to send the program to the tray
+There's also internal flag (variable) controling whether luamacros is minimized to taskbar (default) or to the tray. When following flag is set to true
+`lmc.minimizeToTray = true` then luamacros doesn't appear as application in taskbar (when minimized) but shows only tray icon.
 
 ## Launching a program
 `lmc_spawn("calc")`  
