@@ -10,23 +10,6 @@
 ## Sending Keys
 `lmc_send_keys('Hello world')`
 
-## Handling Keypresses
-To attach a handler to an entire keyboard:
-```
-lmc_set_handler('MACROS',function(button, direction)
-	if (direction == 1) then return end -- ignore keydown
-
-	if	(button == 67) then lmc_spawn("cmd") -- Keycode for C
-	elseif	(button == string.byte('C') then lmc_spawn("cmd") -- Via String Byte
-        else    print('Pressed button number ' .. button)
-	end
-end)
-```
-Or, to attach a handler to a specific key on a keyboard, and let everything else work normally:
-```
-lmc_set_handler('MACROS', 109, 1, '%+h') -- rebinds NUMPAD_MINUS to Alt+Shift+h
-```
-
 ## Minimize application
 To minimize luamacros application execute command
 `lmc_minimize()`
