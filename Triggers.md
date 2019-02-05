@@ -62,20 +62,3 @@ end
 
 lmc_set_handler('KEYBOARD_1',log_handler)
 ```
-
-Actually there's optional 3rd parameter even for setting up whole device callback. This is because of behavior of previous versions of luamacors. Prior to version 0.1.1.93 the handler function was called only for key release.
-Which was kind of unexpected behavior considering the handler receives direction as parameter. So its value was always 0 (key release). This was fixed in 0.1.1.93 but default behavior stayed as it was to keep backward compatibility of lua scripts.
-So from 0.1.1.93 there's optional 3rd parameter to indicate which direction should trigger the handler. It has 3 possible string values (case insensitive)
-* UP - handler will be triggered for key release - this is default value to keep backward compatibility
-* DOWN - handler will be triggered for key press
-* BOTH - handler will be triggered for key press and also for key release. You can read direction value in handler to see what was the action
-Also note that because of key repeat windows feature you can receive more key press callbacks the key release callbacks.
-
-Finally similar example for handler being call for key press and release
-```
-log_handler = function(button, direction, ts)
-  print('Callback for keyboard: button ' .. button .. ', direction '..direction..', ts '..ts)
-end
-
-lmc_set_handler('KEYBOARD_1',log_handler, 'both')
-```

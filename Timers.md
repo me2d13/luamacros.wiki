@@ -7,8 +7,8 @@ Function accepts 2 parameters
 * time in milliseconds. After this time the handler function is executed
 * handler. This is lua function that is executed after specified number of seconds
 
-The handler function can read one parameter which is timestamp in milliseconds (Unix time) when handler was fired. It means it's basically 
-current timestamp (if the handler is not delayed in [lua queue](Internals#Lua-callbacks)).
+The handler function can read one parameter which is [number of milliseconds between system start](https://docs.microsoft.com/en-us/windows/desktop/api/sysinfoapi/nf-sysinfoapi-gettickcount64) and the moment when handler was fired. It means it's basically 
+current tick count (if the handler is not delayed in [lua queue](Internals#Lua-callbacks)).
 
 ## Periodic calls
 If you need to call function in a loop after some interval, just put another lmc_set_timer call as the last command in your handler.
