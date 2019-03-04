@@ -18,15 +18,16 @@ The most specific way how to define action for keyboard key is to use `lmc_set_h
 * direction flag - value 1 means action is triggered on key press, 0 means on key release
 * handler - the lua function itself which is executed on key press/release
 
-The handler function can read up to 3 parameters
+The handler function can read up to 4 parameters
 * key number - in this case it will be always the same value as 2nd parameter of lmc_set_handler
 * direction - again for this case it will be always the same value as 3rd parameter of lmc_set_handler
 * timestamp in milliseconds - unix epoch timestamp indicating when exactly the action happened. Note this doesn't have to be current time - handlers can get delayed in [lua queue](Internals#Lua-callbacks)
+* flags - integer with additional flags helping to recognize e.g. left and right ctrl/shift. This parameter was added in version 0.1.1.98
 
 So for example to define handler that just prints some output when key A is pressed you can do
 ```
-log_handler = function(button, direction, ts)
-  print('Callback for keyboard: button ' .. button .. ', direction '..direction..', ts '..ts)
+log_handler = function(button, direction, ts, flags)
+  print('Callback for device: button ' .. button .. ', direction '..direction..', ts '..ts..', flags '..flags)
 end
 
 lmc_set_handler('KEYBOARD_1',65,1,log_handler)
@@ -53,11 +54,12 @@ Handler parameters are the same and now they come handy because you can find out
 * key number - virtual key code of pressed/released key
 * direction - 1 for press, 0 for release
 * timestamp in milliseconds - unix epoch timestamp indicating when exactly the action happened
+* flags - integer with additional flags helping to recognize e.g. left and right ctrl/shift. This parameter was added in version 0.1.1.98
 
 Simple example of whole device handler
 ```
-log_handler = function(button, direction, ts)
-  print('Callback for keyboard: button ' .. button .. ', direction '..direction..', ts '..ts)
+log_handler = function(button, direction, ts, flags)
+  print('Callback for device: button ' .. button .. ', direction '..direction..', ts '..ts..', flags '..flags)
 end
 
 lmc_set_handler('KEYBOARD_1',log_handler)
