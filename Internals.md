@@ -10,6 +10,7 @@ small piece of code to active application (the one receiving key presses). This 
 key presses and ask luamacros program if it triggered some action for this key press. If luamacros used this key press to start some action the key press
 is blocked by the injected code. If not this injected code just pass the key press to active application.
 
+### Sometimes original key is not blocked
 The problem is that this "hack" works only for applications that read keyboard in this most common way. Even if this applies for most applications there
 are some programs that are not using this common way and for some reason they use some more direct or "lower level" way - e.g. the same as luamacros.
 These lower ways can not be blocked by luamacros so what happens in these programs is that even if luamacros start some action on key press
