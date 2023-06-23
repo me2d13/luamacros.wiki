@@ -3,7 +3,7 @@
 In general, a character will send itself. For example, `abc` sends the keys `a`, then `b`, then `c`. To send modified keystrokes (such as holding shift, or ctrl), send special keys (such as F3), and more, see the rules below.
 
 ## Modifiers (shifts) for keystroke sequence
-Use these keys to modify keystrokes. Foe example `+a` sends shift+a (in other words, `A`), `^c` sends ctrl+c. Use parenthesis to modify several keystrokes at once; `+(abc)` sends shift+a, shift+b, shift+c (`ABC`).
+Use these keys to modify keystrokes. For example `+a` sends shift+a (in other words, `A`), `^c` sends ctrl+c. Use parenthesis to modify several keystrokes at once; `+(abc)` sends shift+a, shift+b, shift+c (`ABC`).
 * `^` = Control  
 * `%` = Alt
 * `+` = Shift  
